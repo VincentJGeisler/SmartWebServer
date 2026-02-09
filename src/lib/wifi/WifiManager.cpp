@@ -80,6 +80,15 @@ bool WifiManager::init() {
         VLF("MSG: WiFi, switching to SoftAP mode");
         settings.stationEnabled = false;
         settings.accessPointEnabled = true;
+        
+        // Send 1 long + 2 short beeps to indicate fallback to AP mode
+        SERIAL_ONSTEP.print(":SX97,3#");  // Long beep (1000ms alert)
+        delay(1200);
+        SERIAL_ONSTEP.print(":SX97,2#");  // Short beep (250ms)
+        delay(400);
+        SERIAL_ONSTEP.print(":SX97,2#");  // Short beep (250ms)
+        delay(400);
+        
         goto TryAgain;
       }
 
@@ -87,6 +96,14 @@ bool WifiManager::init() {
       if (settings.accessPointEnabled) {
         active = true;
         VLF("MSG: WiFi, started AP but station failed");
+        
+        // Send 1 long + 2 short beeps to indicate AP mode (station failed)
+        SERIAL_ONSTEP.print(":SX97,3#");  // Long beep (1000ms alert)
+        delay(1200);
+        SERIAL_ONSTEP.print(":SX97,2#");  // Short beep (250ms)
+        delay(400);
+        SERIAL_ONSTEP.print(":SX97,2#");  // Short beep (250ms)
+        delay(400);
       } else {
         // the station failed to connect and the AP isn't enabled
         DLF("WRN: WiFi, starting station failed");
@@ -95,6 +112,14 @@ bool WifiManager::init() {
     } else {
       active = true;
       VLF("MSG: WiFi, started");
+
+      // Send 3 beeps to OnStepX only if connected as a station (STA)
+      if (settings.stationEnabled && WiFi.status() == WL_CONNECTED) {
+        for (int i = 0; i < 3; i++) {
+          SERIAL_ONSTEP.print(":SX97,2#");  // Send beep command
+          delay(400);  // Wait 400ms between beeps (250ms beep + 150ms gap)
+        }
+      }
 
       #if MDNS_SERVER == ON && !defined(ESP8266)
         sstrcpy(name, MDNS_NAME, 32);
