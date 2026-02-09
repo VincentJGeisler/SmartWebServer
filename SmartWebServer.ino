@@ -32,7 +32,7 @@
 #define Product "Smart Web Server"
 #define FirmwareVersionMajor  "2"
 #define FirmwareVersionMinor  "09"
-#define FirmwareVersionPatch  "c"
+#define FirmwareVersionPatch  "g"
 
 // Use Config.h to configure the SWS to your requirements
 
@@ -69,7 +69,7 @@
 #endif
 
 void systemServices() {
-  nv.poll();
+  nv.poll(false);
 }
 
 void pollWebSvr() {

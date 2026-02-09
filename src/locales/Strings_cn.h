@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------------------
-// Locale Chinese ISO ISO639-1 language code "cn"
+// Locale Chinese, ISO ISO639-1 language code "cn"
 #pragma once
 
 // General
@@ -28,8 +28,9 @@
 #define L_OFF "关"
 #define L_START "开始"
 #define L_DELTA "对冲值"
-#define L_ZERO "零"
-#define L_SPAN "跨度"
+#define L_DP_MSG  "相对"
+#define L_DP_ZERO "低于则全功率"
+#define L_DP_SPAN "高于则关闭"
 #define L_POWER "功率"
 #define L_GUIDE "引导"
 #define L_CENTER "居中"
@@ -175,7 +176,7 @@
 #define L_HINT_CLOCK "设置日期/时间"
 #define L_HINT_CONTINUE_GOTO "继续转到（如果在原位）"
 #define L_HOME_PARK_TITLE "归巢和停车"
-#define L_FIND_HOME "搜索起始位置"
+#define L_RETURN_HOME "搜索起始位置"
 #define L_RESET_HOME "原始位置（重置）"
 #define L_UNPARK "取消停车"
 #define L_PARK "停车"
@@ -404,7 +405,6 @@
 #define L_ADV_SET_FOOTER_MSG0 "大多数轴设置更改需要重新启动才能生效。"
 #define L_ADV_SET_FOOTER_MSG1 "在按下[Upload]后，请注意上述更改，因为上载可能由于参数无效而被拒绝。"
 #define L_ADV_SET_FOOTER_MSG2 "当您选择[还原]时，该组将不可编辑，直到您重新启动OnStep。"
-#define L_ADV_SET_FOOTER_MSG3 "如果 IRUN 设置为非 Config.h 默认值，则 IHOLD 设置为 50% (HALF)。"
 #define L_ADV_SET_FOOTER_MSG4 "更改每蠕虫蠕虫的Axis1步进数和每度步进数的比率可能会损坏Library NV存储区，如果需要，请首先备份所有目录。"
 
 // reset control

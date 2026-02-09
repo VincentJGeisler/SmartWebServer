@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------------------
-// Locale English (default,) ISO ISO639-1 language code "en"
+// Locale Spanish, ISO ISO639-1 language code "es"
 #pragma once
 
 // General
@@ -28,8 +28,9 @@
 #define L_OFF "Off"
 #define L_START "Iniciar"
 #define L_DELTA "Delta"
-#define L_ZERO "Zero"
-#define L_SPAN "Span"
+#define L_DP_MSG  "Rel."
+#define L_DP_ZERO "Máx. pot. bajo"
+#define L_DP_SPAN "Apaga sobre"
 #define L_POWER "Pwr"
 #define L_GUIDE "Guiar"
 #define L_CENTER "Centrar"
@@ -175,7 +176,7 @@
 #define L_HINT_CLOCK "Establecer fecha/hora"
 #define L_HINT_CONTINUE_GOTO "Continuar GoTo (cuando está en pausa en posición de Inicio)"
 #define L_HOME_PARK_TITLE "Localización y Posición de Inicio"
-#define L_FIND_HOME "Buscar Posición de Inicio"
+#define L_RETURN_HOME "Buscar Posición de Inicio"
 #define L_RESET_HOME "Posición de Inicio (Resetear)"
 #define L_UNPARK "Desestacionar"
 #define L_PARK "Estacionar"
@@ -403,7 +404,6 @@
 #define L_ADV_SET_FOOTER_MSG0 "La mayoría de los cambios en la configuración de los ejes requieren un reinicio para que surtan efecto."
 #define L_ADV_SET_FOOTER_MSG1 "Después de presionar [Cargar], tome nota de los cambios anteriores, ya que la carga puede haber sido rechazada debido a un parámetro no válido."
 #define L_ADV_SET_FOOTER_MSG2 "Cuando elige [Revertir], ese grupo deja de estar disponible para editar hasta que reinicia OnStep."
-#define L_ADV_SET_FOOTER_MSG3 "Si IRUN se establece en un valor diferente al predeterminado de Config.h, IHOLD se establece en(HALF.)"
 #define L_ADV_SET_FOOTER_MSG4 "Cambiar la relación de Pasos de Axis1 por rotación de engranajes y Pasos por grado puede dañar el área de memoria de Library NV, primero haga una copia de seguridad de los catálogos si es necesario."
 
 // reset control

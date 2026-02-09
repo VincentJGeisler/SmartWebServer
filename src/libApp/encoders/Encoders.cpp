@@ -99,15 +99,16 @@ void Encoders::init() {
 
 #if ENCODERS == ON
   void Encoders::syncFromOnStep(bool force) {
+    bool updateNv = false;
     if (Axis1EncDiffFrom == OFF || force || fabs(osAxis1 - enAxis1) <= (double)(Axis1EncDiffFrom/3600.0)) {
       encAxis1.write(settings.axis1.reverse == ON ? -osAxis1*settings.axis1.ticksPerDeg : osAxis1*settings.axis1.ticksPerDeg);
-      settings.axis1.index = encAxis1.index;
+      if (settings.axis1.index != encAxis1.index) { settings.axis1.index = encAxis1.index; updateNv = true; }
     }
     if (Axis2EncDiffFrom == OFF || force || fabs(osAxis2 - enAxis2) <= (double)(Axis2EncDiffFrom/3600.0)) {
       encAxis2.write(settings.axis2.reverse == ON ? -osAxis2*settings.axis2.ticksPerDeg : osAxis2*settings.axis2.ticksPerDeg);
-      settings.axis2.index = encAxis2.index;
+      if (settings.axis2.index != encAxis2.index) { settings.axis2.index = encAxis2.index; updateNv = true; }
     }
-    nv.updateBytes(NV_ENCODER_SETTINGS_BASE, &settings, sizeof(EncoderSettings));
+    if (updateNv) nv.updateBytes(NV_ENCODER_SETTINGS_BASE, &settings, sizeof(EncoderSettings));
   }
 
   #ifdef ENC_ABSOLUTE
@@ -150,7 +151,7 @@ void Encoders::init() {
   void Encoders::poll() {
     char *conv_end;
 
-    if (status.mountFound != SD_TRUE) return;
+    if (!status.ready || status.mountFound != SD_TRUE) return;
 
     char result[80];
     if (onStep.command(":GX42#", result) && strlen(result) > 1) {
@@ -176,7 +177,7 @@ void Encoders::init() {
     bool syncDuringGoto = false;
     if (ENC_SYNC_DURING_GOTO == ON && status.getVersionMajor() * 100 + status.getVersionMinor() >= 1015) syncDuringGoto = true;
 
-    if (settings.autoSync && status.onStepFound && !enAxis1Fault && !enAxis2Fault) {
+    if (settings.autoSync && !enAxis1Fault && !enAxis2Fault) {
       if (
           #ifdef ENC_ABSOLUTE
             (status.getVersionMajor() * 100 + status.getVersionMinor() < 1015 && (status.atHome || status.parked)) ||

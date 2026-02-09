@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------------------
-// Locale German  ISO ISO639-1 language code "de"
+// Locale German, ISO ISO639-1 language code "de"
 #pragma once
 
 // special German characters 
@@ -37,8 +37,9 @@
 #define L_OFF "Aus"
 #define L_START "Anfang"
 #define L_DELTA "Delta"
-#define L_ZERO "Null"
-#define L_SPAN "Spanne"
+#define L_DP_MSG  "Rel."
+#define L_DP_ZERO "Volle Leist. unter"
+#define L_DP_SPAN "Heiz. aus über"
 #define L_POWER "Macht"
 #define L_GUIDE "Nachf&uuml;hrung"
 #define L_CENTER "Zentrieren"
@@ -184,7 +185,7 @@
 #define L_HINT_CLOCK "Setze Datum/Zeit"
 #define L_HINT_CONTINUE_GOTO "Setze Goto fort (wenn pausiert bei Homeposition)"
 #define L_HOME_PARK_TITLE "Referenzieren und Parken"
-#define L_FIND_HOME "Suche Homeposition"
+#define L_RETURN_HOME "Suche Homeposition"
 #define L_RESET_HOME "Homeposition (Reset)"
 #define L_UNPARK "Entparken"
 #define L_PARK "Parken"
@@ -413,7 +414,6 @@
 #define L_ADV_SET_FOOTER_MSG0 "Die meisten Änderungen an den Achseneinstellungen erfordern einen Neustart, damit sie wirksam werden."
 #define L_ADV_SET_FOOTER_MSG1 "Beachten Sie nach dem Drücken von [Upload] die obigen Änderungen, da der Upload möglicherweise aufgrund eines ungültigen Parameters abgelehnt wurde."
 #define L_ADV_SET_FOOTER_MSG2 "Wenn Sie [Zurücksetzen] wählen, kann diese Gruppe erst bearbeitet werden, wenn Sie OnStep neu starten."
-#define L_ADV_SET_FOOTER_MSG3 "Wenn IRUN auf einen anderen Wert als den Standardwert von Config.h eingestellt ist, wird IHOLD auf 50% (HALF) eingestellt."
 #define L_ADV_SET_FOOTER_MSG4 "Durch Ändern des Verhältnisses von Axis1-Schritten pro Wurmdrehung und Schritten pro Grad kann der Speicherbereich von Library NV beschädigt werden. Sichern Sie bei Bedarf zuerst alle Kataloge."
 
 // reset control

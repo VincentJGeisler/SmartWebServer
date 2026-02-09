@@ -28,8 +28,9 @@
 #define L_OFF "Off"
 #define L_START "Start"
 #define L_DELTA "Delta"
-#define L_ZERO "Zero"
-#define L_SPAN "Span"
+#define L_DP_MSG "Relative"
+#define L_DP_ZERO "Full power below"
+#define L_DP_SPAN "Heater off above"
 #define L_POWER "Pwr"
 #define L_GUIDE "Guide"
 #define L_CENTER "Center"
@@ -175,7 +176,7 @@
 #define L_HINT_CLOCK "Set Date/Time"
 #define L_HINT_CONTINUE_GOTO "Continue Goto (when paused at home)"
 #define L_HOME_PARK_TITLE "Homing and Parking"
-#define L_FIND_HOME "Find Home"
+#define L_RETURN_HOME "Return Home"
 #define L_RESET_HOME "Home (Reset)"
 #define L_UNPARK "Un-Park"
 #define L_PARK "Park"
@@ -405,7 +406,6 @@
 #define L_ADV_SET_FOOTER_MSG0 "Most axis setting changes require a reboot to take effect."
 #define L_ADV_SET_FOOTER_MSG1 "After pressing [Upload] take note of changes above since the upload may have been rejected due to an invalid parameter."
 #define L_ADV_SET_FOOTER_MSG2 "When you choose to [Revert] that group becomes unavailable for editing until you reboot OnStep."
-#define L_ADV_SET_FOOTER_MSG3 "If IRUN is set to other than the Config.h default, IHOLD is set to 50% (HALF.)"
 #define L_ADV_SET_FOOTER_MSG4 "Changing the ratio of Axis1 Steps per worm rotation and Steps per degree may corrupt the Library NV memory area, backup any catalogs first if needed."
 
 // reset control
