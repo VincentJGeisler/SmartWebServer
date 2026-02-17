@@ -97,6 +97,9 @@ class WifiManager {
     // true if the WiFi AP or Station is active
     bool active = false;
 
+    // true if initial STA connection succeeded (enables aggressive reconnect)
+    bool initialStaConnected = false;
+
     WifiSettings settings = {
       PASSWORD_DEFAULT,
 

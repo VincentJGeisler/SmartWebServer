@@ -85,6 +85,7 @@ bool WifiManager::init() {
         VLF("MSG: WiFi, switching to SoftAP mode");
         settings.stationEnabled = false;
         settings.accessPointEnabled = true;
+        initialStaConnected = false;  // Initial connection failed
         
         // Send 1 long + 2 short beeps to indicate fallback to AP mode
         SERIAL_ONSTEP.print(":SX97,3#");  // Long beep (1000ms alert)
@@ -100,6 +101,7 @@ bool WifiManager::init() {
       // no fallback but the AP is still enabled
       if (settings.accessPointEnabled) {
         active = true;
+        initialStaConnected = false;  // Initial connection failed
         VLF("MSG: WiFi, started AP but station failed");
         
         // Send 1 long + 2 short beeps to indicate AP mode (station failed)
@@ -111,6 +113,7 @@ bool WifiManager::init() {
         delay(400);
       } else {
         // the station failed to connect and the AP isn't enabled
+        initialStaConnected = false;  // Initial connection failed
         DLF("WRN: WiFi, starting station failed");
         WiFi.disconnect();
       }
@@ -120,6 +123,7 @@ bool WifiManager::init() {
 
       // Send 3 beeps to OnStepX only if connected as a station (STA)
       if (settings.stationEnabled && WiFi.status() == WL_CONNECTED) {
+        initialStaConnected = true;  // Initial connection succeeded!
         for (int i = 0; i < 3; i++) {
           SERIAL_ONSTEP.print(":SX97,2#");  // Send beep command
           delay(400);  // Wait 400ms between beeps (250ms beep + 150ms gap)
@@ -158,8 +162,10 @@ bool WifiManager::init() {
 
       #if STA_AUTO_RECONNECT == true
         if (settings.stationEnabled) {
-          VF("MSG: WiFi, start connection check task (rate 8s priority 7)... ");
-          if (tasks.add(8000, 0, true, 7, reconnectStationWrapper, "WifiChk")) { VLF("success"); } else { VLF("FAILED!"); }
+          // Use faster check interval (1s) when initial connection succeeded for aggressive reconnect
+          int checkInterval = initialStaConnected ? 1000 : 8000;
+          VF("MSG: WiFi, start connection check task (rate "); V(checkInterval/1000); VF("s priority 7)... ");
+          if (tasks.add(checkInterval, 0, true, 7, reconnectStationWrapper, "WifiChk")) { VLF("success"); } else { VLF("FAILED!"); }
         }
       #endif
     }
@@ -171,9 +177,14 @@ bool WifiManager::init() {
 #if STA_AUTO_RECONNECT == true
   void WifiManager::reconnectStation() {
     if (WiFi.status() != WL_CONNECTED) {
-      VLF("MSG: WiFi, attempting reconnect");
-      WiFi.disconnect();
-      WiFi.reconnect();
+      // Only attempt aggressive reconnect if initial connection succeeded
+      if (initialStaConnected) {
+        VLF("MSG: WiFi, attempting aggressive reconnect (AP was available initially)");
+        // Don't disconnect first - just reconnect for faster recovery
+        WiFi.reconnect();
+      } else {
+        VLF("MSG: WiFi, skipping reconnect (initial connection failed, staying in AP mode)");
+      }
     }
   }
 #endif
